@@ -46,4 +46,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+        /**
+     * Indica si el usuario tiene el rol de administrador.
+     */
+    public function esAdministrador(): bool
+    {
+        return $this->rol === 'administrador';
+    }
 }
