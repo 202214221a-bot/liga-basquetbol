@@ -64,7 +64,9 @@
       <div class="vacio">
         <div class="trofeo">🏆</div>
         <p>Todavía no hay resultados. Cuando se juegue el primer partido, aquí aparecerá el líder.</p>
-        <a class="boton" href="{{ route('partidos.create') }}">Registrar un partido</a>
+                @can('administrar')
+          <a class="boton" href="{{ route('partidos.create') }}">Registrar un partido</a>
+        @endcan
       </div>
     @endif
   </div>
@@ -93,12 +95,20 @@
       @if ($loop->last)
         </ul>
       @endif
-    @empty
-      <div class="vacio">
-        <p>No hay partidos programados.</p>
+      @can('administrar')
+  <div class="accesos">
+    <a class="boton claro" href="{{ route('partidos.create') }}">+ Programar partido</a>
+    <a class="boton claro" href="{{ route('equipos.create') }}">+ Nuevo equipo</a>
+  </div>
+  @endcan
+  @empty
+    <div class="vacio">
+      <p>No hay partidos programados.</p>
+      @can('administrar')
         <a class="boton" href="{{ route('partidos.create') }}">Programar un partido</a>
-      </div>
-    @endforelse
+      @endcan
+    </div>
+  @endforelse
   </div>
 </div>
 @endsection

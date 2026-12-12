@@ -3,13 +3,20 @@
 @section('contenido')
 <div class="barra">
   <h2>Jugadores</h2>
-  @if ($equipo)
-    <a class="boton" href="{{ route('jugadores.create', $equipo) }}">+ Nuevo jugador</a>
-  @endif
+
+  @can('administrar')
+    @if ($equipo)
+      <a class="boton" href="{{ route('jugadores.create', $equipo) }}">+ Nuevo jugador</a>
+    @endif
+  @endcan
 </div>
 
 @if ($equipos->isEmpty())
-  <p>Primero <a href="{{ route('equipos.create') }}">registra un equipo</a> para poder agregar jugadores.</p>
+  @can('administrar')
+    <p>Primero <a href="{{ route('equipos.create') }}">registra un equipo</a> para poder agregar jugadores.</p>
+  @else
+    <p>Todavía no hay equipos registrados.</p>
+  @endcan
 @else
   <form method="GET" action="{{ route('jugadores.index') }}" class="filtro">
     <label>Equipo
@@ -21,21 +28,25 @@
     </label>
   </form>
 
-    <table>
+  <table>
     <tr>
       <th>#</th>
       <th>Nombre</th>
       <th>Posición</th>
       <th>Estatura</th>
-      <th></th>
+      @can('administrar')
+        <th></th>
+      @endcan
     </tr>
 
     @forelse ($jugadores as $jugador)
     <tr>
-      <td>{{ $jugador->dorsal }}</td>
+      <td><span class="dorsal">{{ $jugador->dorsal }}</span></td>
       <td>{{ $jugador->nombre }}</td>
       <td>{{ $jugador->posicion }}</td>
       <td>{{ $jugador->estatura_cm ? $jugador->estatura_cm . ' cm' : '—' }}</td>
+
+      @can('administrar')
       <td class="acciones">
         <a href="{{ route('jugadores.edit', $jugador) }}">Editar</a>
 
@@ -46,6 +57,7 @@
           <button type="submit" class="enlace peligro">Eliminar</button>
         </form>
       </td>
+      @endcan
     </tr>
     @empty
     <tr>
@@ -53,6 +65,5 @@
     </tr>
     @endforelse
   </table>
-
 @endif
 @endsection
