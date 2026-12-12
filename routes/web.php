@@ -6,6 +6,7 @@ use App\Http\Controllers\JugadorController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PartidoController;
 use App\Http\Controllers\EstadisticaController;
+use App\Http\Controllers\PerfilController;
 
 Route::get('/', function () {
     return redirect()->route('inicio');
@@ -23,6 +24,18 @@ Route::middleware('guest')->group(function () {
 // Páginas solo para usuarios que SÍ iniciaron sesión
 Route::middleware('auth')->group(function () {
     Route::get('/inicio', [EstadisticaController::class, 'inicio'])->name('inicio');
+
+        // Perfil de usuario
+    Route::get('/perfil', [PerfilController::class, 'index'])
+        ->name('perfil.index');
+
+    Route::put('/perfil/nombre', [PerfilController::class, 'actualizarNombre'])
+        ->name('perfil.nombre');
+
+    Route::put('/perfil/contrasena', [PerfilController::class, 'actualizarContrasena'])
+        ->name('perfil.contrasena');
+
+    Route::post('/salir', [AutenticacionController::class, 'salir'])->name('salir');
 
     Route::post('/salir', [AutenticacionController::class, 'salir'])->name('salir');
 

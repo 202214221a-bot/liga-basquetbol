@@ -22,10 +22,15 @@
         <span class="insignia-admin">Administrador</span>
       @endif
 
-      <form method="POST" action="{{ route('salir') }}" class="en-linea">
-        @csrf
-        <button type="submit" class="enlace">{{ auth()->user()->name }} · Salir</button>
-      </form>
+<a href="{{ route('perfil.index') }}"
+   class="{{ request()->routeIs('perfil.*') ? 'activo' : '' }}">
+    {{ auth()->user()->name }}
+</a>
+
+<form method="POST" action="{{ route('salir') }}" class="en-linea">
+    @csrf
+    <button type="submit" class="enlace">Salir</button>
+</form>
     </nav>
     @endauth
   </header>
