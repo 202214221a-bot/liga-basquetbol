@@ -18,6 +18,9 @@
       <a href="{{ route('jugadores.index') }}" class="{{ request()->routeIs('jugadores.*') ? 'activo' : '' }}">Jugadores</a>
       <a href="{{ route('partidos.index') }}" class="{{ request()->routeIs('partidos.*') ? 'activo' : '' }}">Partidos</a>
       <a href="{{ route('estadisticas.index') }}" class="{{ request()->routeIs('estadisticas.*') ? 'activo' : '' }}">Estadísticas</a>
+            @if (auth()->user()->esAdministrador())
+        <span class="insignia-admin">Administrador</span>
+      @endif
 
       <form method="POST" action="{{ route('salir') }}" class="en-linea">
         @csrf
