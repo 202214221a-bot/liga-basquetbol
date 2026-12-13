@@ -11,13 +11,24 @@ class EquipoController extends Controller
     /**
      * Muestra la lista de equipos ordenada por nombre.
      */
-    public function index()
-    {
-        $equipos = Equipo::orderBy('nombre')->get();
+public function index(Request $request)
+{
+    $buscar = trim($request->input('buscar', ''));
 
-        return view('equipos.index', compact('equipos'));
-    }
+    $equipos = Equipo::query()
+        ->when($buscar !== '', function ($query) use ($buscar) {
+            $texto = mb_strtolower($buscar);
 
+            $query->where(function ($q) use ($texto) {
+                $q->whereRaw('LOWER(nombre) LIKE ?', ["%{$texto}%"])
+                  ->orWhereRaw('LOWER(ciudad) LIKE ?', ["%{$texto}%"]);
+            });
+        })
+        ->orderBy('nombre')
+        ->get();
+
+    return view('equipos.index', compact('equipos', 'buscar'));
+}
     /**
      * Muestra el formulario para registrar un equipo nuevo.
      */
