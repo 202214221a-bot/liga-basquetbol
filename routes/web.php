@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PartidoController;
 use App\Http\Controllers\EstadisticaController;
 use App\Http\Controllers\PerfilController;
+use App\Http\Controllers\HistorialEquiposController;
 
 Route::get('/', function () {
     return redirect()->route('inicio');
@@ -24,6 +25,10 @@ Route::middleware('guest')->group(function () {
 // Páginas solo para usuarios que SÍ iniciaron sesión
 Route::middleware('auth')->group(function () {
     Route::get('/inicio', [EstadisticaController::class, 'inicio'])->name('inicio');
+
+    // Historial de enfrentamientos entre dos equipos
+Route::get('/historial-equipos', [HistorialEquiposController::class, 'index'])
+    ->name('historial.index');
 
         // Perfil de usuario
     Route::get('/perfil', [PerfilController::class, 'index'])

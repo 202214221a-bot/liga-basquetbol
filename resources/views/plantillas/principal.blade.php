@@ -25,6 +25,10 @@
       <a href="{{ route('inicio') }}" class="{{ request()->routeIs('inicio') ? 'activo' : '' }}">Inicio</a>
       <a href="{{ route('equipos.index') }}" class="{{ request()->routeIs('equipos.*') ? 'activo' : '' }}">Equipos</a>
       <a href="{{ route('jugadores.index') }}" class="{{ request()->routeIs('jugadores.*') ? 'activo' : '' }}">Jugadores</a>
+      <a href="{{ route('historial.index') }}"
+   class="{{ request()->routeIs('historial.*') ? 'activo' : '' }}">
+    Comparar equipos
+</a>
       <a href="{{ route('partidos.index') }}" class="{{ request()->routeIs('partidos.*') ? 'activo' : '' }}">Partidos</a>
       <a href="{{ route('estadisticas.index') }}" class="{{ request()->routeIs('estadisticas.*') ? 'activo' : '' }}">Estadísticas</a>
             @if (auth()->user()->esAdministrador())
