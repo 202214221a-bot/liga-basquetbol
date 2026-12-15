@@ -19,7 +19,14 @@
   </tr>
 </table>
 
-<h2>Tabla de posiciones</h2>
+<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0;">
+    <h2>Tabla de posiciones</h2>
+
+    <a href="{{ route('estadisticas.exportar') }}"
+       class="boton">
+        Descargar CSV
+    </a>
+</div>
 
 <table>
   <tr>
