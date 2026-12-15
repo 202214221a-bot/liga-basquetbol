@@ -56,5 +56,7 @@ Route::get('/historial-equipos', [HistorialEquiposController::class, 'index'])
     Route::resource('partidos', PartidoController::class)->only(['index', 'create', 'store', 'edit', 'update']);
     Route::resource('partidos', PartidoController::class)->except('show');
     Route::get('/estadisticas', [EstadisticaController::class, 'index'])->name('estadisticas.index');
+    Route::get('/estadisticas/exportar-csv', [EstadisticaController::class, 'exportarCSV'])
+    ->name('estadisticas.exportar');
 });
 
