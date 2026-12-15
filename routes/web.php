@@ -6,6 +6,8 @@ use App\Http\Controllers\JugadorController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PartidoController;
 use App\Http\Controllers\EstadisticaController;
+use App\Http\Controllers\PerfilController;
+use App\Http\Controllers\HistorialEquiposController;
 
 Route::get('/', function () {
     return redirect()->route('inicio');
@@ -24,7 +26,26 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/inicio', [EstadisticaController::class, 'inicio'])->name('inicio');
 
+    // Historial de enfrentamientos entre dos equipos
+Route::get('/historial-equipos', [HistorialEquiposController::class, 'index'])
+    ->name('historial.index');
+
+        // Perfil de usuario
+    Route::get('/perfil', [PerfilController::class, 'index'])
+        ->name('perfil.index');
+
+    Route::put('/perfil/nombre', [PerfilController::class, 'actualizarNombre'])
+        ->name('perfil.nombre');
+
+    Route::put('/perfil/contrasena', [PerfilController::class, 'actualizarContrasena'])
+        ->name('perfil.contrasena');
+
     Route::post('/salir', [AutenticacionController::class, 'salir'])->name('salir');
+
+    Route::post('/salir', [AutenticacionController::class, 'salir'])->name('salir');
+    // Equipos favoritos
+    Route::post('/equipos/{equipo}/favorito', [EquipoController::class, 'alternarFavorito'])
+    ->name('equipos.favorito');
 
     Route::resource('equipos', EquipoController::class)->except('show');
 
@@ -38,5 +59,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('partidos', PartidoController::class)->only(['index', 'create', 'store', 'edit', 'update']);
     Route::resource('partidos', PartidoController::class)->except('show');
     Route::get('/estadisticas', [EstadisticaController::class, 'index'])->name('estadisticas.index');
+    Route::get('/estadisticas/exportar-csv', [EstadisticaController::class, 'exportarCSV'])
+    ->name('estadisticas.exportar');
 });
 

@@ -9,3 +9,36 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* ========================================
+   HISTORIA 06: RACHA DE ULTIMOS RESULTADOS
+======================================== */
+
+.racha {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 25px !important;
+    height: 25px !important;
+    min-width: 25px !important;
+    border-radius: 50% !important;
+    margin-right: 4px !important;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    line-height: 1 !important;
+}
+
+/* Victoria: circulo verde */
+.racha-ganado {
+    background: #16a34a !important;
+    background-color: #16a34a !important;
+}
+
+/* Derrota: circulo rojo */
+.racha-perdido {
+    background: #dc2626 !important;
+    background-color: #dc2626 !important;
+}

@@ -3,7 +3,10 @@
 @section('contenido')
 <div class="barra">
   <h2>Partidos</h2>
-  <a class="boton" href="{{ route('partidos.create') }}">+ Nuevo partido</a>
+
+  @can('administrar')
+    <a class="boton" href="{{ route('partidos.create') }}">+ Nuevo partido</a>
+  @endcan
 </div>
 
 <table>
@@ -13,7 +16,9 @@
     <th>Resultado</th>
     <th>Visitante</th>
     <th>Estado</th>
-    <th></th>
+    @can('administrar')
+      <th></th>
+    @endcan
   </tr>
 
   @forelse ($partidos as $partido)
@@ -24,7 +29,9 @@
       {{ $partido->estaFinalizado() ? $partido->puntos_local . ' - ' . $partido->puntos_visitante : 'vs' }}
     </td>
     <td>{{ $partido->equipoVisitante->nombre }}</td>
-    <td>{{ $partido->estaFinalizado() ? 'Finalizado' : 'Programado' }}</td>
+    <td><span class="etiqueta {{ $partido->estado }}">{{ $partido->estaFinalizado() ? 'Finalizado' : 'Programado' }}</span></td>
+
+    @can('administrar')
     <td class="acciones">
       <a href="{{ route('partidos.edit', $partido) }}">Editar</a>
 
@@ -35,6 +42,7 @@
         <button type="submit" class="enlace peligro">Eliminar</button>
       </form>
     </td>
+    @endcan
   </tr>
   @empty
   <tr>

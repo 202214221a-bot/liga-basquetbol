@@ -1,3 +1,4 @@
+
 @extends('plantillas.principal')
 
 @section('contenido')
@@ -18,7 +19,14 @@
   </tr>
 </table>
 
-<h2>Tabla de posiciones</h2>
+<div style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0;">
+    <h2>Tabla de posiciones</h2>
+
+    <a href="{{ route('estadisticas.exportar') }}"
+       class="boton">
+        Descargar CSV
+    </a>
+</div>
 
 <table>
   <tr>
@@ -31,6 +39,7 @@
     <th>PC</th>
     <th>Dif</th>
     <th>Pts</th>
+    <th>Racha</th>
   </tr>
 
   @forelse ($posiciones as $lugar => $fila)
@@ -44,10 +53,20 @@
     <td>{{ $fila->en_contra }}</td>
     <td>{{ $fila->diferencia > 0 ? '+' : '' }}{{ $fila->diferencia }}</td>
     <td><strong>{{ $fila->puntos_liga }}</strong></td>
+
+    <td>
+      @forelse ($fila->racha as $resultado)
+        <span class="racha {{ $resultado === 'G' ? 'racha-ganado' : 'racha-perdido' }}">
+          {{ $resultado }}
+        </span>
+      @empty
+        —
+      @endforelse
+    </td>
   </tr>
   @empty
   <tr>
-    <td colspan="9">Registra equipos y partidos para ver las estadísticas.</td>
+    <td colspan="10">Registra equipos y partidos para ver las estadísticas.</td>
   </tr>
   @endforelse
 </table>

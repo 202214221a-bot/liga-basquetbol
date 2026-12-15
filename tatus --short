@@ -1,0 +1,38 @@
+[1mdiff --git a/resources/views/plantillas/principal.blade.php b/resources/views/plantillas/principal.blade.php[m
+[1mindex ff9f3e9..f49cac8 100644[m
+[1m--- a/resources/views/plantillas/principal.blade.php[m
+[1m+++ b/resources/views/plantillas/principal.blade.php[m
+[36m@@ -25,6 +25,10 @@[m
+       <a href="{{ route('inicio') }}" class="{{ request()->routeIs('inicio') ? 'activo' : '' }}">Inicio</a>[m
+       <a href="{{ route('equipos.index') }}" class="{{ request()->routeIs('equipos.*') ? 'activo' : '' }}">Equipos</a>[m
+       <a href="{{ route('jugadores.index') }}" class="{{ request()->routeIs('jugadores.*') ? 'activo' : '' }}">Jugadores</a>[m
+[32m+[m[32m      <a href="{{ route('historial.index') }}"[m
+[32m+[m[32m   class="{{ request()->routeIs('historial.*') ? 'activo' : '' }}">[m
+[32m+[m[32m    Comparar equipos[m
+[32m+[m[32m</a>[m
+       <a href="{{ route('partidos.index') }}" class="{{ request()->routeIs('partidos.*') ? 'activo' : '' }}">Partidos</a>[m
+       <a href="{{ route('estadisticas.index') }}" class="{{ request()->routeIs('estadisticas.*') ? 'activo' : '' }}">Estadísticas</a>[m
+             @if (auth()->user()->esAdministrador())[m
+[1mdiff --git a/routes/web.php b/routes/web.php[m
+[1mindex 17626ba..3bed3f7 100644[m
+[1m--- a/routes/web.php[m
+[1m+++ b/routes/web.php[m
+[36m@@ -7,6 +7,7 @@[m
+ use App\Http\Controllers\PartidoController;[m
+ use App\Http\Controllers\EstadisticaController;[m
+ use App\Http\Controllers\PerfilController;[m
+[32m+[m[32muse App\Http\Controllers\HistorialEquiposController;[m
+ [m
+ Route::get('/', function () {[m
+     return redirect()->route('inicio');[m
+[36m@@ -25,6 +26,10 @@[m
+ Route::middleware('auth')->group(function () {[m
+     Route::get('/inicio', [EstadisticaController::class, 'inicio'])->name('inicio');[m
+ [m
+[32m+[m[32m    // Historial de enfrentamientos entre dos equipos[m
+[32m+[m[32mRoute::get('/historial-equipos', [HistorialEquiposController::class, 'index'])[m
+[32m+[m[32m    ->name('historial.index');[m
+[32m+[m
+         // Perfil de usuario[m
+     Route::get('/perfil', [PerfilController::class, 'index'])[m
+         ->name('perfil.index');[m

@@ -20,7 +20,7 @@ class Partido extends Model
     ];
 
     /**
-     * Convierte fecha_hora en una fecha que se puede formatear fácilmente.
+     * Convierte fecha_hora en una fecha que se puede formatear fÃ¡cilmente.
      */
     protected $casts = [
         'fecha_hora' => 'datetime',
@@ -43,7 +43,7 @@ class Partido extends Model
     }
 
     /**
-     * Indica si el partido ya se jugó y tiene resultado.
+     * Indica si el partido ya se jugÃ³ y tiene resultado.
      */
     public function estaFinalizado(): bool
     {
@@ -55,50 +55,75 @@ class Partido extends Model
      * Cada victoria da 2 puntos y cada derrota 1 punto.
      * Si dos equipos empatan en puntos, desempata la diferencia de puntos.
      */
-    public static function tablaPosiciones(): Collection
-    {
-        $partidos = static::where('estado', 'finalizado')->get();
 
-        return Equipo::all()->map(function (Equipo $equipo) use ($partidos) {
-            $jugados = 0;
-            $ganados = 0;
-            $favor = 0;
-            $contra = 0;
+public static function tablaPosiciones(): Collection
+{
+    $partidos = static::where('estado', 'finalizado')->get();
 
-            foreach ($partidos as $partido) {
+    return Equipo::all()->map(function (Equipo $equipo) use ($partidos) {
+        $jugados = 0;
+        $ganados = 0;
+        $favor = 0;
+        $contra = 0;
+
+        foreach ($partidos as $partido) {
+            if ((int) $partido->equipo_local_id === $equipo->id) {
+                $propios = $partido->puntos_local;
+                $rival = $partido->puntos_visitante;
+            } elseif ((int) $partido->equipo_visitante_id === $equipo->id) {
+                $propios = $partido->puntos_visitante;
+                $rival = $partido->puntos_local;
+            } else {
+                continue;
+            }
+
+            $jugados++;
+            $favor += $propios;
+            $contra += $rival;
+
+            if ($propios > $rival) {
+                $ganados++;
+            }
+        }
+
+        $perdidos = $jugados - $ganados;
+
+        // Obtener los Ãºltimos 5 resultados del equipo.
+        $racha = $partidos
+            ->filter(function ($partido) use ($equipo) {
+                return (int) $partido->equipo_local_id === $equipo->id
+                    || (int) $partido->equipo_visitante_id === $equipo->id;
+            })
+            ->sortByDesc('fecha_hora')
+            ->take(5)
+            ->reverse()
+            ->values()
+            ->map(function ($partido) use ($equipo) {
                 if ((int) $partido->equipo_local_id === $equipo->id) {
                     $propios = $partido->puntos_local;
                     $rival = $partido->puntos_visitante;
-                } elseif ((int) $partido->equipo_visitante_id === $equipo->id) {
+                } else {
                     $propios = $partido->puntos_visitante;
                     $rival = $partido->puntos_local;
-                } else {
-                    continue; // este partido no es de este equipo
                 }
 
-                $jugados++;
-                $favor += $propios;
-                $contra += $rival;
+                return $propios > $rival ? 'G' : 'P';
+            })
+            ->all();
 
-                if ($propios > $rival) {
-                    $ganados++;
-                }
-            }
-
-            $perdidos = $jugados - $ganados;
-
-            return (object) [
-                'nombre'      => $equipo->nombre,
-                'jugados'     => $jugados,
-                'ganados'     => $ganados,
-                'perdidos'    => $perdidos,
-                'a_favor'     => $favor,
-                'en_contra'   => $contra,
-                'diferencia'  => $favor - $contra,
-                'puntos_liga' => $ganados * 2 + $perdidos,
-            ];
-        })->sort(function ($a, $b) {
-            return [$b->puntos_liga, $b->diferencia] <=> [$a->puntos_liga, $a->diferencia];
-        })->values();
-    }
+        return (object) [
+            'nombre'      => $equipo->nombre,
+            'jugados'     => $jugados,
+            'ganados'     => $ganados,
+            'perdidos'    => $perdidos,
+            'a_favor'     => $favor,
+            'en_contra'   => $contra,
+            'diferencia'  => $favor - $contra,
+            'puntos_liga' => $ganados * 2 + $perdidos,
+            'racha'       => $racha,
+        ];
+    })->sort(function ($a, $b) {
+        return [$b->puntos_liga, $b->diferencia] <=> [$a->puntos_liga, $a->diferencia];
+    })->values();
+}
 }

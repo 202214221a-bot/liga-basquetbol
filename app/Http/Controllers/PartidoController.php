@@ -9,17 +9,47 @@ use Illuminate\Validation\ValidationException;
 
 class PartidoController extends Controller
 {
-    /**
-     * Muestra la lista de partidos, del más reciente al más antiguo.
-     */
-    public function index()
-    {
-        $partidos = Partido::with(['equipoLocal', 'equipoVisitante'])
-            ->orderByDesc('fecha_hora')
-            ->get();
 
-        return view('partidos.index', compact('partidos'));
+/**
+ * Muestra los partidos aplicando filtros por equipo y estado.
+ */
+
+public function index(Request $request)
+{
+    $request->validate([
+        'equipo' => ['nullable', 'integer', 'exists:equipos,id'],
+        'estado' => ['nullable', 'in:programado,finalizado'],
+    ]);
+
+    $consulta = Partido::with(['equipoLocal', 'equipoVisitante']);
+
+    // Filtrar por equipo local o visitante.
+    if ($request->filled('equipo')) {
+        $equipoId = $request->equipo;
+
+        $consulta->where(function ($query) use ($equipoId) {
+            $query->where('equipo_local_id', $equipoId)
+                  ->orWhere('equipo_visitante_id', $equipoId);
+        });
     }
+
+    // Filtrar por estado.
+    if ($request->filled('estado')) {
+        $consulta->where('estado', $request->estado);
+    }
+
+    $partidos = $consulta
+        ->orderByDesc('fecha_hora')
+        ->get();
+
+    $equipos = Equipo::orderBy('nombre')->get();
+
+    return view('partidos.index', compact(
+        'partidos',
+        'equipos'
+    ));
+}
+
 
     /**
      * Muestra el formulario para registrar un partido nuevo.
