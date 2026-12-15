@@ -43,6 +43,9 @@ Route::get('/historial-equipos', [HistorialEquiposController::class, 'index'])
     Route::post('/salir', [AutenticacionController::class, 'salir'])->name('salir');
 
     Route::post('/salir', [AutenticacionController::class, 'salir'])->name('salir');
+    // Equipos favoritos
+    Route::post('/equipos/{equipo}/favorito', [EquipoController::class, 'alternarFavorito'])
+    ->name('equipos.favorito');
 
     Route::resource('equipos', EquipoController::class)->except('show');
 

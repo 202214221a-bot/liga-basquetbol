@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Equipo extends Model
 {
@@ -20,5 +21,18 @@ class Equipo extends Model
     public function jugadores(): HasMany
     {
         return $this->hasMany(Jugador::class);
+    }
+
+    /**
+     * Usuarios que marcaron este equipo como favorito.
+     */
+    public function usuariosFavoritos(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            'equipo_favorito',
+            'equipo_id',
+            'user_id'
+        )->withTimestamps();
     }
 }
