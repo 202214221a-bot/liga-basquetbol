@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Equipo;
+use App\Models\Partido;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -91,5 +92,24 @@ public function index(Request $request)
             'anio_fundacion.integer' => 'El año de fundación debe ser un número.',
             'anio_fundacion.between' => 'El año de fundación debe estar entre 1891 y ' . date('Y') . '.',
         ]);
+    }
+        /**
+     * Muestra el detalle de un equipo: su plantilla y sus últimos resultados.
+     */
+    public function show(Equipo $equipo)
+    {
+        $jugadores = $equipo->jugadores()->orderBy('dorsal')->get();
+
+        $ultimos = Partido::with(['equipoLocal', 'equipoVisitante'])
+            ->where('estado', 'finalizado')
+            ->where(function ($consulta) use ($equipo) {
+                $consulta->where('equipo_local_id', $equipo->id)
+                         ->orWhere('equipo_visitante_id', $equipo->id);
+            })
+            ->orderByDesc('fecha_hora')
+            ->limit(5)
+            ->get();
+
+        return view('equipos.detalle', compact('equipo', 'jugadores', 'ultimos'));
     }
 }

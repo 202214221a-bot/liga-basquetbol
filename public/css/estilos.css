@@ -560,3 +560,5 @@ button.enlace.peligro { color: var(--rojo-oscuro); }
   font-size: .75rem;
   font-weight: 800;
 }
+/* Etiqueta de derrota (P) en el detalle de un equipo */
+.etiqueta.derrota { background: var(--rojo-suave); color: #7a0c16; }
