@@ -37,7 +37,7 @@
 
     @forelse ($equipos as $equipo)
         <tr>
-            <td>{{ $equipo->nombre }}</td>
+            <td><a href="{{ route('equipos.show', $equipo) }}">{{ $equipo->nombre }}</a></td>
             <td>{{ $equipo->ciudad }}</td>
             <td>{{ $equipo->anio_fundacion }}</td>
 
