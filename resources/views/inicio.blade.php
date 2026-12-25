@@ -53,7 +53,8 @@
       <div class="lider-nombre">{{ $lider->nombre }}</div>
       <div class="lider-puntos">{{ $lider->puntos_liga }} <small>puntos</small></div>
       <div class="lider-detalle">
-        {{ $lider->ganados }} ganados · {{ $lider->perdidos }} perdidos ·
+        {{ $lider->ganados }} {{ $lider->ganados === 1 ? 'ganado' : 'ganados' }} ·
+        {{ $lider->perdidos }} {{ $lider->perdidos === 1 ? 'perdido' : 'perdidos' }} ·
         dif.
         <span class="{{ $lider->diferencia >= 0 ? 'positivo' : 'negativo' }}">
           {{ $lider->diferencia > 0 ? '+' : '' }}{{ $lider->diferencia }}

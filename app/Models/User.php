@@ -7,6 +7,8 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\Equipo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class User extends Authenticatable
 {
@@ -53,4 +55,13 @@ class User extends Authenticatable
     {
         return $this->rol === 'administrador';
     }
+    public function equiposFavoritos(): BelongsToMany
+{
+    return $this->belongsToMany(
+        Equipo::class,
+        'equipo_favorito',
+        'user_id',
+        'equipo_id'
+    )->withTimestamps();
+}
 }
