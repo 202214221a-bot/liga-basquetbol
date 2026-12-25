@@ -2,7 +2,6 @@
 
 Aplicación web para gestionar una liga de básquetbol: usuarios, equipos, jugadores, partidos, resultados y estadísticas. Proyecto final del curso, desarrollado en equipo con **GitFlow**.
 
-**Versión:** 1.1.0 · **Video de presentación:** [ver el video](ENLACE_DEL_VIDEO)
 
 ## Objetivo
 
@@ -12,9 +11,9 @@ Que los organizadores de una liga registren equipos, jugadores y partidos en un 
 
 | Integrante | Usuario de GitHub | Historias de usuario |
 |---|---|---|
-| [Nilton Carrasco Ramos] | [@202214221a-bot](https://github.com/202214221a-bot) | [#1, #2, ...] |
+| Nilton Carrasco Ramos | [@202214221a-bot](https://github.com/202214221a-bot) | [#1, #2, ...] |
 | Erick Daniel Vargas Gutierrez | [@202214206k-lgtm](https://github.com/202214206k-lgtm) | [#9, #10, ...] |
-| [Dennys Aroon Puma Quispe] | [@201804621A](https://github.com/201804621A) | [#3, ...] |
+| Dennys Aroon Puma Quispe | [@201804621A](https://github.com/201804621A) | [#3, ...] |
 
 ## Tecnologías
 
