@@ -48,6 +48,7 @@ Route::get('/historial-equipos', [HistorialEquiposController::class, 'index'])
     ->name('equipos.favorito');
 
     Route::resource('equipos', EquipoController::class)->except('show');
+        Route::get('/equipos/{equipo}', [EquipoController::class, 'show'])->name('equipos.show')->whereNumber('equipo');
 
     // Jugadores: se escriben a mano porque se crean dentro de un equipo
     Route::get('/jugadores', [JugadorController::class, 'index'])->name('jugadores.index');

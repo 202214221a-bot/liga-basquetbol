@@ -62,29 +62,7 @@
 
     @forelse ($equipos as $equipo)
         <tr>
-            <td>
-                <form method="POST"
-                      action="{{ route('equipos.favorito', $equipo) }}"
-                      class="en-linea">
-                    @csrf
-
-                    @if ($soloFavoritos)
-                        <input type="hidden" name="favoritos" value="1">
-                    @endif
-
-                    <input type="hidden" name="buscar" value="{{ $buscar }}">
-
-                    <button
-                        type="submit"
-                        title="{{ $equipo->es_favorito ? 'Quitar de favoritos' : 'Agregar a favoritos' }}"
-                        style="border: none; background: none; cursor: pointer; font-size: 24px; color: #e0a800;"
-                    >
-                        {{ $equipo->es_favorito ? '★' : '☆' }}
-                    </button>
-                </form>
-            </td>
-
-            <td>{{ $equipo->nombre }}</td>
+            <td><a href="{{ route('equipos.show', $equipo) }}">{{ $equipo->nombre }}</a></td>
             <td>{{ $equipo->ciudad }}</td>
             <td>{{ $equipo->anio_fundacion ?? 'No registrado' }}</td>
 
